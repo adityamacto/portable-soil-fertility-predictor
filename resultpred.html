@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #1d976c, #93f9b9);
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .box {
+            background: white;
+            padding: 30px;
+            width: 400px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        .good {
+            color: green;
+            font-weight: bold;
+        }
+
+        .bad {
+            color: red;
+            font-weight: bold;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            background: #3498db;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        a:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>🌾 Prediction Result</h2>
+
+        <p><b>N:</b> {{ data5 }}</p>
+        <p><b>P:</b> {{ data6 }}</p>
+        <p><b>K:</b> {{ data7 }}</p>
+        <p><b>pH:</b> {{ data8 }}</p>
+
+        <h3>
+            Result:
+            {% if prediction == "Good_for_farming" %}
+                <span class="good">{{ prediction }}</span>
+            {% else %}
+                <span class="bad">{{ prediction }}</span>
+            {% endif %}
+        </h3>
+
+        <p><b>Suggestions:</b> {{ suggestions }}</p>
+
+        <a href="/">🔙 Try Again</a>
+    </div>
+
+</body>
+</html>
